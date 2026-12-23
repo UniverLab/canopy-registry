@@ -49,6 +49,10 @@ accent_color = [90, 160, 255]
 session_id_set_flag = "--session-id"
 # Resume by exact UUID or session name; bare `resume` opens a picker (TUI).
 session_resume_cmd = "resume"
+# Enter sent less than about 0.12 s after typed text is kept as part of the
+# text, so a command such as /exit stays in the input box unsent (measured
+# 2026-12-23 on 1.5.5: 30 and 80 ms fail, 150 ms and up submit).
+paste_submit_delay_ms = 250
 invocation_template = "--effort {{effort}} --model {{model}} --workspace {{workdir}} {{session_flag}} {{session_id}} {{prompt}}"
 
 [cli.effort_declaration]
