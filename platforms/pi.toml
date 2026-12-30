@@ -1,0 +1,56 @@
+name = "pi"
+provider = "Earendil"
+tool_name = "Pi"
+config_path = ".pi/agent/mcp.json"
+mcp_servers_key = ["mcpServers"]
+deprecated_keys = []
+unsupported_keys = []
+# Pi also reads ~/.agents/skills; its own directory keeps the two apart.
+skills_dir = ".pi/agent/skills"
+instruction_file = "AGENTS.md"
+# Personal instructions every session loads, home-relative (checked 2026-12-30): docs/configuration.md of @earendil-works/pi-coding-agent 1.12.0
+user_instruction_file = ".pi/agent/AGENTS.md"
+# Source: https://github.com/earendil-works/pi (checked 2026-12-30)
+docs_url = "https://github.com/earendil-works/pi"
+# Paths the harness creates inside a project (checked 2026-12-30): project mcp.json, skills and settings (docs/configuration.md, 1.12.0).
+project_paths = [".pi/"]
+
+# --ignore-scripts is safe: 1.12.0 runs without any install script (checked 2026-12-30).
+[[install_commands]]
+os = "linux"
+command = "npm install -g --ignore-scripts @earendil-works/pi-coding-agent"
+description = "Install Pi from npm"
+requires = ["npm"]
+source_url = "https://www.npmjs.com/package/@earendil-works/pi-coding-agent"
+
+[[install_commands]]
+os = "macos"
+command = "npm install -g --ignore-scripts @earendil-works/pi-coding-agent"
+description = "Install Pi from npm"
+requires = ["npm"]
+source_url = "https://www.npmjs.com/package/@earendil-works/pi-coding-agent"
+
+[[install_commands]]
+os = "windows"
+command = "npm install -g --ignore-scripts @earendil-works/pi-coding-agent"
+description = "Install Pi from npm"
+requires = ["npm"]
+source_url = "https://www.npmjs.com/package/@earendil-works/pi-coding-agent"
+
+[cli]
+binary = "pi"
+# --print is a boolean: it runs the prompt, writes the answer and exits. The
+# prompt itself is positional, so the template carries it.
+headless_mode = "--print"
+interactive_args = ""
+model_flag = "--model"
+supports_working_dir = false
+accent_color = [226, 114, 91]
+resume_args = "--continue"
+session_resume_cmd = "--session"
+# Verified 2026-12-30 with 1.12.0: an agent node ran, edited a file and filed its verdict through `canopy bridge`.
+invocation_template = "--model {{model}} --thinking {{effort}} {{prompt}}"
+
+[cli.effort_declaration]
+form = "--thinking"
+values = ["off", "minimal", "low", "medium", "high", "xhigh", "max"]
