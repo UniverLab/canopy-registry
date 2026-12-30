@@ -83,3 +83,7 @@ binary = "muse"
 [[platforms]]
 name = "grok"
 binary = "grok"
+
+[[platforms]]
+name = "pi"
+binary = "pi"
