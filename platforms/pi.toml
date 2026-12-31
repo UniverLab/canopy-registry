@@ -4,7 +4,10 @@ tool_name = "Pi"
 config_path = ".pi/agent/mcp.json"
 mcp_servers_key = ["mcpServers"]
 deprecated_keys = []
-unsupported_keys = []
+# Pi tells a server's kind from `command` or `url` and rejects a `type` it does
+# not know: "local", copied from another harness, left the server unusable.
+# Checked 2026-12-30 with `pi mcp list` (1.12.0).
+unsupported_keys = ["type", "transport"]
 # Pi also reads ~/.agents/skills; its own directory keeps the two apart.
 skills_dir = ".pi/agent/skills"
 instruction_file = "AGENTS.md"
